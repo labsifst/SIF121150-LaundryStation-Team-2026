@@ -103,10 +103,11 @@ services:
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=root --password=\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
-      interval: 5s
+      test: ["CMD-SHELL", "MYSQL_PWD=$MYSQL_ROOT_PASSWORD mysqladmin ping -h 127.0.0.1 -u root --silent"]
+      interval: 10s
       timeout: 5s
-      retries: 15
+      retries: 10
+      start_period: 30s
     networks:
       - laundrystation
 
